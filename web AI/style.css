@@ -1,0 +1,211 @@
+/* โหลดฟอนต์จาก Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+/* ใช้ฟอนต์นี้กับทั้งเว็บ */
+body {
+  font-family: 'Kanit', sans-serif;
+}
+
+
+
+
+:root{
+  --sidebar-width: 260px;
+  --sidebar-header-height: 72px; /* adjust if you change header padding/size */
+}
+
+/* Layout */
+html, body {
+  height: auto;
+  min-height: 100%;
+  background-color: #FFEBCC; /* Very Pale Orange background */
+  margin: 0;
+}
+
+/* Container remains a wrapper but no longer controls sidebar height */
+.container {
+  /* keep as a wrapper for semantics; main content will be shifted */
+  min-height: 100vh;
+}
+
+/* -----------------------------
+   FIXED SIDEBAR (full-length)
+   ----------------------------- */
+.sidebar {
+  --w: var(--sidebar-width);
+  position: fixed;         /* detach from page flow so it always covers left */
+  left: 0;
+  top: 0;
+  bottom: 0;               /* ensures full-length background even when page scrolls */
+  width: var(--w);
+  min-width: var(--w);
+  max-width: var(--w);
+  background-color: #CCB593; /* Dull Gold / Beige */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;           /* stays on top of content if needed */
+  /* remove padding here if you want exact header height control; we'll use header padding */
+}
+
+/* Header stays stationary inside the fixed sidebar */
+.sidebar h2 {
+  margin: 0;
+  padding: 1.5rem 1rem;                 /* controls header height */
+  height: var(--sidebar-header-height);
+  line-height: calc(var(--sidebar-header-height) - 6px);
+  font-size: 1.1rem;
+  color: #f5f5f5;
+  background: transparent;              /* seamless with sidebar */
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex: 0 0 auto;                       /* do not shrink */
+  position: sticky;                      /* keeps "visually" fixed within sidebar */
+  top: 0;
+}
+
+/* List area: scroll only this part */
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.25rem;                 /* padding inside list area */
+  overflow-y: auto;                      /* scrollable headings only */
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  height: calc(100% - var(--sidebar-header-height)); /* fill remaining sidebar height */
+  scrollbar-width: thin;
+  scrollbar-color: #b79f7b transparent;
+}
+
+/* scrollbar style (optional) */
+.sidebar ul::-webkit-scrollbar { width: 8px; }
+.sidebar ul::-webkit-scrollbar-thumb {
+  background-color: #b79f7b;
+  border-radius: 6px;
+}
+.sidebar ul::-webkit-scrollbar-track { background: transparent; }
+
+/* Sidebar items */
+.sidebar li {
+  padding: 0.8rem;
+  margin: 0.35rem 0;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.18s, transform 0.08s;
+  color: #fff;
+  background: transparent;
+}
+
+.sidebar li:hover { background-color: #b79f7b; transform: translateX(3px); }
+.sidebar li.active { background-color: #9e885f; }
+
+/* parent / child styles */
+.sidebar li.parent {
+  font-weight: 700;
+  margin-top: 0.8rem;
+  color: #fff7e6;
+}
+.sidebar li.child {
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.03);
+}
+.sidebar li.child:hover { background-color: #bfa67f; transform: none; }
+
+/* -------------------------------------------------
+   MAIN CONTENT: shifted to the right of the sidebar
+   ------------------------------------------------- */
+.content {
+  margin-left: var(--sidebar-width); /* shift content to the right of fixed sidebar */
+  padding: 2rem;
+  min-height: 100vh;                 /* ensure content area covers full viewport height */
+  background-color: #FFEBCC;
+  box-sizing: border-box;
+  overflow: visible;                 /* page scroll will be natural document scroll */
+}
+
+/* main content scrolls as normal document flow; do not set overflow hidden on body */
+.content h1 { font-size: 2rem; color: #3b2f1e; margin-bottom: 1rem; }
+.content p  { color: #4a3c28; line-height: 1.6; margin-bottom: 1rem; }
+
+/* -----------------
+   Responsive tweak
+   ----------------- */
+@media (max-width: 768px) {
+  :root { --sidebar-width: 100%; --sidebar-header-height: 56px; }
+  .sidebar {
+    position: relative;         /* on small screens, allow sidebar to behave normally */
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+  .sidebar ul { height: auto; overflow-x: auto; display:flex; gap:0.5rem; padding:0.5rem; }
+  .content { margin-left: 0; padding: 1rem; }
+}
+/* -----------------
+   Image in Content Area
+   ----------------- */
+.content-img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  display: block;
+  margin: 1rem auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+/* -----------------
+   Modern Dark Table Style
+   ----------------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  margin-top: 1.5rem;
+}
+
+.table th,
+.table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  vertical-align: top;
+}
+
+.table th {
+  background-color: #2a2a2a;
+  font-weight: 600;
+  color: #ffd699;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover {
+  background-color: rgba(255,255,255,0.05);
+  transition: background 0.2s;
+}
+
+.table td:first-child {
+  font-weight: bold;
+  text-align: center;
+  color: #ffc107;
+  width: 50px;
+}
+
+
+/* ในไฟล์ style.css */
+/* เพิ่มส่วนนี้เพื่อจัดรูปแบบ iframe ของ YouTube */
+.content iframe {
+  /* ทำให้เป็น Responsive โดยกำหนดขนาดสูงสุดและให้ความสูงปรับตามอัตโนมัติ */
+  max-width: 100%;
+  height: auto;
+  /* จัดให้อยู่กึ่งกลางในพื้นที่เนื้อหา */
+  display: block;
+  margin: 1.5rem auto; /* เว้นระยะห่างด้านบน/ล่าง */
+  border-radius: 8px; /* เพิ่มความโค้งมนเล็กน้อย */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
